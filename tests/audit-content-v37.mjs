@@ -1,0 +1,20 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import ts from 'typescript';
+const src=readFileSync('src/levelData.ts','utf8');
+const transpiled=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
+const module={exports:{}};
+new Function('module','exports','require',transpiled.outputText)(module,module.exports,()=>{throw Error('Unexpected import')});
+const m=module.exports;
+const canonical=s=>s.normalize('NFC').toLocaleLowerCase().replace(/[’‘´`]/g,"'").replace(/[“”]/g,'"').replace(/[.,!?;:၊။\s\-–—'"()]/g,'');
+const buckets=new Map();
+for(const e of m.allProverbs){const k=canonical(e.proverb);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(e.proverb)}
+const collisions=[...buckets.values()].filter(a=>a.length>1);
+const orphanClues=Object.keys(m.pictureClues).filter(k=>!m.allProverbs.some(e=>e.proverb===k));
+const orphanExamples=Object.keys(m.contextualLearningExamples).filter(k=>!m.allProverbs.some(e=>e.proverb===k));
+mkdirSync('docs',{recursive:true});
+const csv=s=>'"'+String(s).replaceAll('"','""')+'"';
+const rows=[['language','proverb','meaning','has_context_example','has_picture_clue','review_status'],...m.allProverbs.map(e=>[/^[A-Za-z]/.test(e.proverb)?'English':'Myanmar',e.proverb,e.meaning,Boolean(m.contextualLearningExamples[e.proverb]),Boolean(m.pictureClues[e.proverb]),'needs_human_review'])];
+writeFileSync('docs/editorial-review-v37.csv',rows.map(row=>row.map(csv).join(',')).join('\n')+'\n');
+const report={total:m.allProverbs.length,myanmar:m.bankForLanguage('my').length,english:m.bankForLanguage('en').length,contextExamples:Object.keys(m.contextualLearningExamples).length,pictureClues:Object.keys(m.pictureClues).length,canonicalNearDuplicates:collisions,orphanClues,orphanExamples};
+writeFileSync('docs/content-audit-v37.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report,null,2));
