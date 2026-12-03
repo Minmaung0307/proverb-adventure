@@ -171,3 +171,117 @@ button:focus-visible{outline:3px solid #ac7b27;outline-offset:3px}
 /* v0.20: narrow-screen clue tiles and motion accessibility */
 @media (max-width: 360px) { .picture-clues { gap: 6px; } .picture-clues span { width: 58px; height: 58px; border-radius: 12px; } .picture-clues img { width: 52px; height: 52px; } .picture-clues b { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .scene-panel, .adventure-node, .quiz .feedback { animation: none !important; transition: none !important; } }
+
+/* v0.43: readable counts without awkward version wrapping */
+.content-count{max-width:100%;margin:6px auto 0!important;line-height:1.55;overflow-wrap:normal;text-wrap:balance}
+.content-version{margin:0 0 14px!important;font-size:11px;font-weight:700;letter-spacing:.04em;color:#6c806e}
+@media(max-width:600px){.content-count{font-size:clamp(11px,2.8vw,13px)}}
+
+/* Local progress backup: isolated from the existing game layout. */
+.progress-backup { margin-top: 1rem; padding: 1rem; border: 1px solid rgba(30,100,85,.22); border-radius: 16px; }
+.progress-backup h3 { margin: 0 0 .5rem; }
+.progress-backup p { line-height: 1.6; }
+.backup-file-label { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem .9rem; margin: .5rem; border: 1px solid #8eafa1; border-radius: 12px; cursor: pointer; }
+.backup-file-label input { max-width: 180px; font-size: .8rem; }
+.backup-error { color: #b42318; }
+.backup-confirm { margin-top: .75rem; padding: .75rem; border: 1px solid #c59d4b; border-radius: 12px; }
+
+/* v0.53: desktop home fits in one viewport without cropping the last action row.
+   Scope to home only: world map, settings, library and quiz retain their layouts. */
+@media (min-width: 901px) and (min-height: 640px) {
+  .app:has(> .hero) { height: 100dvh; min-height: 0; }
+  .app:has(> .hero) > .top { flex: 0 0 auto; min-height: 0; padding-block: clamp(7px, 1.1vh, 12px); }
+  .app:has(> .hero) > .hero {
+    flex: 1 1 auto; min-height: 0; height: auto;
+    padding: clamp(8px, 1.5vh, 16px) 20px;
+    overflow: hidden;
+  }
+  .app:has(> .hero) .hero-content {
+    max-height: 100%; overflow: hidden;
+    padding: clamp(10px, 1.8vh, 18px) clamp(16px, 2vw, 26px);
+    border-radius: 26px;
+  }
+  .app:has(> .hero) .eyebrow { margin-bottom: clamp(2px, .5vh, 6px) !important; }
+  .app:has(> .hero) .hero-mascot { width: clamp(78px, 13vh, 125px); height: clamp(78px, 13vh, 125px); }
+  .app:has(> .hero) .hero h1 { font-size: clamp(28px, 5.3vh, 47px); line-height: 1.45; }
+  .app:has(> .hero) .hero-english { font-size: clamp(11px, 1.7vh, 16px); }
+  .app:has(> .hero) .hero-subtitle { margin: clamp(2px, .7vh, 8px) 0 !important; }
+  .app:has(> .hero) .content-count { margin: 2px auto 0 !important; }
+  .app:has(> .hero) .content-version { margin-bottom: clamp(3px, .7vh, 8px) !important; }
+  .app:has(> .hero) .play-main { padding: clamp(8px, 1.5vh, 13px) 22px; font-size: 15px; min-width: 210px; }
+  .app:has(> .hero) .language-picker { margin-block: clamp(4px, .8vh, 8px); }
+  .app:has(> .hero) .home-actions { margin-top: clamp(6px, 1.1vh, 12px); gap: clamp(5px, .9vh, 10px); }
+  .app:has(> .hero) .home-actions button { padding: clamp(6px, 1vh, 10px) 8px; }
+  .app:has(> .hero) > footer { flex: 0 0 auto; padding-block: clamp(3px, .6vh, 7px); }
+}
+/* Short desktop windows should scroll rather than hide content. */
+@media (min-width: 901px) and (max-height: 639px) {
+  .app:has(> .hero) > .hero { min-height: 0; padding-block: 12px; }
+  .app:has(> .hero) .hero-content { padding-block: 12px; }
+}
+
+/* v0.54: small-screen safety. Preserve readable answers and accessible controls. */
+html, body, #root { max-width: 100%; }
+.app { min-width: 0; }
+.panel, .hero-content, .quiz, .settings-note, .progress-backup { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .top { gap: 8px; }
+  .brand { min-width: 0; }
+  .wallet { flex-shrink: 0; }
+  .hero { min-height: 0; padding-inline: 12px; }
+  .hero-content { width: min(100%, 690px); }
+  .backup-file-label { max-width: 100%; flex-wrap: wrap; margin-inline: 0; }
+  .backup-file-label input { max-width: min(100%, 240px); }
+}
+@media (max-width: 600px) {
+  .top { padding-inline: 8px; }
+  .brand { font-size: clamp(13px, 3.7vw, 17px); }
+  .wallet { gap: 5px; font-size: 10px; }
+  .hero-content { padding-inline: 12px; }
+  .home-actions { width: 100%; gap: 8px; }
+  .home-actions button { min-width: 0; padding-inline: 5px; font-size: clamp(11px, 3vw, 14px); }
+  .progress-backup { padding: 12px; }
+  .progress-backup .subtle { max-width: 100%; white-space: normal; }
+  .quiz .answers button { min-width: 0; overflow-wrap: anywhere; }
+  .quiz .answers button span { flex-shrink: 0; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: clamp(26px, 8vw, 34px); }
+  .home-actions button { font-size: 11px; }
+  .wallet { font-size: 9px; }
+}
+@media (max-height: 700px) and (min-width: 601px) {
+  .app:has(> .hero) > .hero { overflow-y: auto; }
+  .app:has(> .hero) .hero-content { overflow: visible; max-height: none; }
+}
+
+/* Picture puzzles: legible illustrated objects instead of tiny outline icons.
+   Limit tile size by viewport height to preserve one-screen gameplay. */
+.picture-clues { gap: clamp(12px, 2.8vw, 26px); margin: clamp(5px, 1.2vh, 12px) auto; }
+.picture-clues span { width: clamp(90px, 15vh, 146px); height: clamp(90px, 15vh, 146px); padding: 5px; overflow: hidden; }
+.picture-clues img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+@media (max-width: 480px) {
+ .picture-clues span { width: clamp(74px, 12vh, 110px); height: clamp(74px, 12vh, 110px); padding: 3px; }
+}
+@media (max-height: 680px) {
+ .picture-clues span { width: clamp(62px, 12vh, 90px); height: clamp(62px, 12vh, 90px); }
+}
+
+/* Word clue puzzle: same compact two-card layout as picture clues. */
+.word-clues{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);margin:12px auto;max-width:100%;flex-wrap:nowrap}
+.word-clues span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:78px;min-width:0;width:clamp(112px,24vw,190px);padding:12px 9px;border:2px solid #c5dfbc;border-radius:18px;background:linear-gradient(145deg,#e5f8ec,#fff7e2);color:#185f4c;font-size:clamp(17px,2.5vw,25px);font-weight:800;overflow-wrap:anywhere}
+.word-clues b{color:#31846a;font-size:24px}.word-clue-toggle{margin:8px auto 0;display:block}
+@media(max-width:420px){.word-clues span{width:42vw;min-height:65px;font-size:17px;padding:8px}}
+
+/* v65: mobile clue art remains in its own layout box, never floats over the prompt. */
+.quiz .question-emoji{position:relative!important;display:flex!important;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;min-height:0!important;height:auto!important;max-height:clamp(52px,13vh,110px);margin:6px auto!important;line-height:1;}
+.quiz .question-emoji span{position:static!important;transform:none!important;display:block;font-size:clamp(32px,8vh,70px);line-height:1.25;filter:none!important;animation:none!important;}
+.quiz .picture-clues,.quiz .word-clues{position:relative!important;isolation:isolate;z-index:0;flex-shrink:0;max-width:100%;margin:6px auto!important;}
+.quiz .picture-clues span{position:relative!important;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(65px,12vh,105px)!important;height:clamp(65px,12vh,105px)!important;overflow:hidden;}
+.quiz .picture-clues img{display:block;position:static!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;transform:none!important;animation:none!important;}
+.quiz h2{position:relative;z-index:1;clear:both;overflow-wrap:anywhere;word-break:normal;line-height:1.65!important;margin:6px 0!important;}
+.match-panel{max-width:650px;text-align:center}.match-prompt{background:#eaf5e9;border:2px solid #b8d8c2;border-radius:18px;padding:20px 12px;font-size:clamp(18px,4vw,26px);font-weight:800;line-height:1.8}.match-progress{color:#52766b;margin:8px}.match-panel .answers{text-align:left}.match-panel>.subtle{margin-top:16px}.reward-shop{margin:16px 0;padding:14px;border:1px solid #b8d7bd;border-radius:16px;background:#f3f9e9}
+@media(max-width:600px){.quiz .question-emoji{max-height:70px}.quiz .question-emoji span{font-size:44px}.quiz .picture-clues span{width:clamp(60px,11vh,82px)!important;height:clamp(60px,11vh,82px)!important}.quiz h2{font-size:clamp(16px,4.2vw,20px)!important}.quiz .answers{margin-top:8px!important}}
+
+/* v0.66: optional unlockable themes; original visual style remains the default. */
+.shop-options{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.shop-options h4{flex-basis:100%;margin:10px 0 2px}.shop-options .subtle{font-size:13px;padding:9px 12px}.shop-theme-forest{background:linear-gradient(145deg,#b5e6c6,#e2f6db 65%,#a5d5bb)}.shop-theme-night{background:linear-gradient(145deg,#26395c,#6886ac 65%,#b8c2dd)}.shop-theme-night .hero{filter:hue-rotate(65deg) saturate(.85)}

@@ -1,1 +1,6 @@
 :root{font-family:'Noto Sans Myanmar',system-ui,-apple-system,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}html,body,#root{margin:0;min-height:100%;width:100%}body{min-width:320px}#root{max-width:1126px;margin:0 auto;min-height:100dvh}button{font:inherit}button:focus-visible{outline:3px solid #d9a441;outline-offset:3px}
+
+/* v0.53: use the full desktop viewport; do not constrain the entire app to 1126px. */
+@media (min-width: 901px) {
+  #root { max-width: none; width: 100%; }
+}

@@ -5,15 +5,29 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prepare-offline.mjs",
     "lint": "eslint .",
+    "test:content": "node tests/verify-content.mjs",
     "preview": "vite preview",
-    "test:content": "node scripts/check-question-bank.mjs && node tests/content-audit.mjs"
+    "test:examples": "node tests/verify-examples-v42.mjs",
+    "test:preflight": "node tests/preflight-v43.mjs",
+    "test:all": "npm run test:preflight && npm run test:content && npm run test:examples && npm run test:release && npm run test:deploy && npm run test:merge && npm run test:offline && npm run test:lazy-cloud && npm run test:gap && npm run test:word && npm run test:word-extra && npm run test:wallet && npm run test:audio",
+    "test:release": "node tests/release-check-v44.mjs",
+    "test:deploy": "node tests/verify-deployment.mjs",
+    "test:merge": "node tests/verify-merge-v52.mjs",
+    "test:lazy-cloud": "node tests/verify-lazy-cloud-v56.mjs",
+    "test:offline": "node tests/verify-offline-v54.mjs && node tests/verify-offline-reconnect-v55.mjs",
+    "test:gap": "node tests/verify-gap-questions-v59.mjs",
+    "test:word": "node tests/verify-word-clues-v62.mjs",
+    "test:word-extra": "node tests/verify-word-extra-v63.mjs",
+    "test:wallet": "node tests/verify-points-only.mjs",
+    "test:audio": "node tests/verify-audio-v75.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "firebase": "^12.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

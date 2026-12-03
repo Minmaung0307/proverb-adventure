@@ -1,5 +1,5 @@
 // Curated proverb bank. Main journey uses each unique proverb at most once per language.
-export type Question = { prompt: string; answers: string[]; correct: number; explanation: string; emoji: string; proverb: string; kind: 'meaning' | 'proverb' | 'finish' | 'begin' | 'picture'; clues?: [string, string] }
+export type Question = { prompt: string; answers: string[]; correct: number; explanation: string; emoji: string; proverb: string; kind: 'meaning' | 'proverb' | 'finish' | 'begin' | 'picture' | 'word'; clues?: [string, string]; wordClues?: [string, string] }
 type Entry = { proverb: string; meaning: string; emoji: string }
 export const proverbBank: Entry[] = [
   {proverb: 'ကျားလိုက်မှ တုတ်ခုတ်', meaning: 'အရေးကြုံမှ ပြင်ဆင်တတ်ခြင်း', emoji: '🐯'},
@@ -236,8 +236,55 @@ export const learningExamples: Record<string,string> = {
  'Better safe than sorry':'စက်ဘီးစီးရင် ဦးထုပ်ဆောင်းထားတာ ပိုလုံခြုံပါတယ်။',
  'It is never too late to learn':'အသက်ကြီးမှ ဘာသာစကားအသစ် စလေ့လာလို့ရပါတယ်။',
 }
+// v0.42: manually written, situation-specific teaching examples.
+export const additionalContextExamples: Record<string,string> = {
+  'အသွားမတော် တစ်လှမ်း၊ အပြောမတော် တစ်ခွန်း': 'ဥပမာ — သူငယ်ချင်းကို စိတ်ဆိုးစဉ် ပြောလိုက်တဲ့ စကားတစ်ခွန်းကြောင့် ရင်းနှီးမှု ပျက်သွားနိုင်သည်။',
+  'ကံကိုယုံ၍ ဆူးပုံမနင်းရာ': 'ဥပမာ — စာမေးပွဲအောင်မည်ဟု ယုံကြည်ရုံမဟုတ်ဘဲ သင်ခန်းစာတွေကို ကြိုတင်လေ့လာရသည်။',
+  'တစ်နေ့တစ်လံ ပုဂံဘယ်ရွေ့မလဲ': 'ဥပမာ — နေ့တိုင်း စာမျက်နှာအနည်းငယ်ဖတ်လျှင် တစ်လအတွင်း စာအုပ်တစ်အုပ်ပြီးနိုင်သည်။',
+  'ထမင်းရည်ပူ လျှာလွှဲ': 'ဥပမာ — အမှားလုပ်မိသူက တာဝန်မယူဘဲ အခြားသူကို အပြစ်လွှဲချသည်။',
+  'ပွဲလန့်တုန်း ဖျာခင်း': 'ဥပမာ — အလုပ်ခွင်မှာ အားလုံးရှုပ်ထွေးနေချိန် တစ်ယောက်က ကိုယ်ကျိုးအတွက် အခွင့်ကောင်းယူသည်။',
+  'ရေစီးရာ ရေလိုက်': 'ဥပမာ — အဖွဲ့က ဆုံးဖြတ်သမျှကို မစဉ်းစားဘဲ လိုက်လုပ်မည့်အစား ကိုယ်ပိုင်သဘောထားကိုလည်း စဉ်းစားသင့်သည်။',
+  'အိမ်နီးချင်းကောင်းမှ အိမ်ကောင်း': 'ဥပမာ — ခရီးသွားချိန် အိမ်ကို စောင့်ကြည့်ကူညီပေးသော အိမ်နီးချင်းကောင်း ရှိခြင်းက အဖိုးတန်သည်။',
+  'အိုးချင်းထား အိုးချင်းထိ': 'ဥပမာ — တစ်အိမ်တည်းနေသူတွေမှာ သဘောထားမတူလို့ တစ်ခါတလေ စကားများတတ်သည်။',
+  'ဆရာမပြ နည်းမကျ': 'ဥပမာ — ကိရိယာအသစ်ကို ဆရာက နည်းမှန်ပြပေးမှ ကျောင်းသားက လုံခြုံစွာ သုံးတတ်လာသည်။',
+  'အလုပ်မရှိ ကြောင်ရေချိုး': 'ဥပမာ — လုပ်စရာအရေးကြီးတာကို မလုပ်ဘဲ မလိုအပ်တဲ့ အသေးအဖွဲအလုပ်တွေနဲ့ အချိန်ကုန်နေသည်။',
+  'ခဲမှန်ဖူးသော စာသူငယ်': 'ဥပမာ — တစ်ခါ လိမ်လည်ခံရဖူးသူက နောက်တစ်ခါ အလားတူကမ်းလှမ်းချက်ကို သတိထားသည်။',
+  'ဆင်ပါးစပ် နှမ်းပက်': 'ဥပမာ — လူတစ်ရာစာ အစားအသောက်လိုအပ်ရာမှာ တစ်ပန်းကန်တည်း ပို့ပေးတာ မလုံလောက်ပါ။',
+  'တောမီးလောင် တောကြောင်လက်ခမောင်းခတ်': 'ဥပမာ — အခြားသူတွေ အခက်အခဲကြုံနေချိန်မှာ ကိုယ့်အကျိုးအတွက် ဝမ်းသာနေသူကို သတိထားရသည်။',
+  'ကြွက်သေတစ်ခု အရင်းပြု': 'ဥပမာ — အရင်းအနှီးနည်းနည်းနဲ့ စတင်ပြီး ကြိုးစားလုပ်ကိုင်ရာက စီးပွားရေးတိုးတက်လာနိုင်သည်။',
+  'တစ်လုတ်စားဖူး သူ့ကျေးဇူး': 'ဥပမာ — အခက်အခဲကြုံချိန် တစ်ခါကူညီခဲ့သူကို နောင်လည်း ကျေးဇူးတင်သတိရသည်။',
+  'ဝါးလုံးခေါင်းထဲ လသာ': 'ဥပမာ — သတင်းအချက်အလက်အနည်းငယ်သာ သိသူက အရာအားလုံးသိပြီဟု ထင်နေသည်။',
+  'ကြောင်ကို ချူဆွဲပေးမည့်သူ': 'ဥပမာ — ပြဿနာကို ဖြေရှင်းဖို့ အားလုံးသဘောတူပေမယ့် အန္တရာယ်ရှိတဲ့အလုပ်ကို ဘယ်သူလုပ်မလဲဆိုတာ မဆုံးဖြတ်နိုင်ကြပါ။',
+  'ကောက်ရိုးပုံ စောင့်တဲ့ခွေး': 'ဥပမာ — ကိုယ်တိုင်မသုံးတဲ့ ပစ္စည်းကို အခြားသူလည်း မသုံးရအောင် တားဆီးထားသည်။',
+  'ကိုယ့်ပေါင် ကိုယ်လှန်ထောင်း': 'ဥပမာ — မိသားစုအတွင်း ပြဿနာကို အများရှေ့မှာ မဆင်မခြင် ထုတ်ပြောရာက ကိုယ့်ဂုဏ်သိက္ခာ ထိခိုက်နိုင်သည်။',
+  'ဆရာထက် တပည့်လက်စောင်းထက်': 'ဥပမာ — ဆရာထံမှ ပန်းချီသင်ယူခဲ့သူက နောက်ပိုင်း ပိုမိုကျွမ်းကျင်သော ပန်းချီဆရာဖြစ်လာသည်။',
+  'နွားရှေ့ ထွန်ကျူး': 'ဥပမာ — အချက်အလက်မစုဆောင်းရသေးဘဲ စီမံကိန်းရလဒ်ကို ကြိုတင်ကြေညာလိုက်သည်။',
+  'ယုန်ထောင် ကြောင်မိ': 'ဥပမာ — မူလရှာနေတဲ့ အလုပ်မရပေမယ့် မမျှော်လင့်ထားတဲ့ အခြားအခွင့်အရေးတစ်ခု ရလာသည်။',
+  'ရေငတ်တုန်း ရေတွင်းထဲကျ': 'ဥပမာ — အလုပ်လိုနေချိန်မှာ မိတ်ဆွေတစ်ဦးက သင့်တော်တဲ့ အလုပ်အကိုင်တစ်ခုကို မိတ်ဆက်ပေးသည်။',
+  'အိုးက မပူ စလောင်းက ပူ': 'ဥပမာ — ကိစ္စနဲ့ တိုက်ရိုက်မသက်ဆိုင်သူက ပိုင်ရှင်ထက် ပိုပြီး စိတ်ပူစိုးရိမ်နေသည်။',
+  'A drowning man will clutch at a straw': 'ဥပမာ — စာမေးပွဲနီးလာမှ မပြင်ဆင်ထားသူက မသေချာတဲ့ နောက်ဆုံးနည်းလမ်းတစ်ခုကို အားကိုးနေသည်။',
+  'A soft answer turns away wrath': 'ဥပမာ — သူငယ်ချင်း စိတ်ဆိုးနေချိန် အေးအေးဆေးဆေး ပြန်ပြောလိုက်တော့ အငြင်းပွားမှု ရပ်သွားသည်။',
+  'A tree is known by its fruit': 'ဥပမာ — အလုပ်အကြောင်း ဘယ်လောက်ကောင်းကောင်း ပြောပြော တကယ်ပြီးမြောက်ထားတဲ့ အလုပ်ကိုကြည့်ပြီး အကဲဖြတ်သည်။',
+  'A word to the wise is enough': 'ဥပမာ — ဆရာက တစ်ချက်သတိပေးလိုက်တာနဲ့ ကျောင်းသားက အမှားကို ချက်ချင်းပြင်လိုက်သည်။',
+  'All work and no play makes Jack a dull boy': 'ဥပမာ — စာလေ့လာချိန်နဲ့ အားကစားချိန်ကို မျှတစွာ ခွဲထားရင် ပိုကျန်းမာပျော်ရွှင်နိုင်သည်။',
+  'Beauty is only skin deep': 'ဥပမာ — လှပတဲ့ အပြင်ပန်းထက် လူတစ်ယောက်ရဲ့ ရိုးသားမှုနဲ့ စိတ်ထားကို ပိုတန်ဖိုးထားသည်။',
+  'Better an open enemy than a false friend': 'ဥပမာ — မကြိုက်တာကို ပွင့်ပွင့်လင်းလင်းပြောသူက နောက်ကွယ်မှာ လှည့်စားတဲ့ မိတ်ဆွေထက် ယုံကြည်ရနိုင်သည်။',
+  'Clothes do not make the man': 'ဥပမာ — အဝတ်အစားအကောင်းစား ဝတ်ထားရုံနဲ့ လူတစ်ယောက်ရဲ့ အရည်အချင်းကို မဆုံးဖြတ်နိုင်ပါ။',
+  'Cut your coat according to your cloth': 'ဥပမာ — လစဉ်ဝင်ငွေနဲ့ ကိုက်ညီတဲ့ အသုံးစရိတ်စာရင်း ရေးဆွဲပြီးမှ ဝယ်ယူသည်။',
+  'Different strokes for different folks': 'ဥပမာ — တစ်ယောက်က စာဖတ်ပြီး သင်ယူရတာကြိုက်သလို နောက်တစ်ယောက်က လက်တွေ့လုပ်ရတာကြိုက်သည်။',
+  'Do not cross the bridge until you come to it': 'ဥပမာ — မဖြစ်သေးတဲ့ ပြဿနာအတွက် အလွန်အမင်း မပူဘဲ လက်ရှိလုပ်စရာကို အရင်လုပ်သည်။',
+  'Do not make a mountain out of a molehill': 'ဥပမာ — စာလုံးပေါင်းတစ်လုံးမှားတာကို ကြီးမားတဲ့ပြဿနာလို မလုပ်ဘဲ တည်ငြိမ်စွာ ပြင်ဆင်သည်။',
+  'Do not put the cart before the horse': 'ဥပမာ — အိမ်မဆောက်ခင် အခြေခံအစီအစဉ်နဲ့ ဘတ်ဂျက်ကို အရင်ပြင်ဆင်ရသည်။',
+  'Do not throw the baby out with the bathwater': 'ဥပမာ — အက်ပ်တစ်ခုမှာ Error တစ်ခုရှိလို့ အလုပ်လုပ်နေတဲ့ Feature အားလုံးကို မဖျက်ပစ်သင့်ပါ။',
+  'Empty barrels make the most noise': 'ဥပမာ — အကြောင်းအရာကို နားမလည်သေးသူက အစည်းအဝေးမှာ အသံအကျယ်ဆုံး ပြောနေသည်။',
+  'Forewarned is forearmed': 'ဥပမာ — မိုးကြီးမယ်လို့ ကြိုသိထားလို့ ခရီးမထွက်ခင် လိုအပ်တာတွေ ပြင်ဆင်ထားသည်။',
+  'God helps those who help themselves': 'ဥပမာ — အကူအညီကို စောင့်ရုံမဟုတ်ဘဲ ကိုယ်တိုင် အလုပ်ရှာပြီး အရည်အချင်းမြှင့်တင်သည်။',
+  'Half the truth is often a whole lie': 'ဥပမာ — အဖြစ်အပျက်ရဲ့ တစ်ဝက်ပဲ ပြောလိုက်ရင် နားထောင်သူတွေ အမှားနားလည်နိုင်သည်။',
+  'He who laughs last laughs best': 'ဥပမာ — အစမှာ အားနည်းသော်လည်း မလျှော့ဘဲ ကြိုးစားခဲ့သူက နောက်ဆုံးပြိုင်ပွဲမှာ အနိုင်ရသည်။',
+  'First impressions are lasting impressions': 'ဥပမာ — အလုပ်အင်တာဗျူးကို အချိန်မီရောက်ပြီး ယဉ်ကျေးစွာ မိတ်ဆက်တာက အထင်အမြင်ကောင်းစေသည်။',
+}
 export function exampleForProverb(proverb:string,meaning:string):string {
- return contextualLearningExamples[proverb] || learningExamples[proverb] || `နေ့စဉ်ဘဝမှာ “${meaning}” ဆိုတဲ့ သင်ခန်းစာနဲ့ သက်ဆိုင်တဲ့ အခြေအနေကို စဉ်းစားကြည့်ပါ။`
+ return additionalContextExamples[proverb] || contextualLearningExamples[proverb] || learningExamples[proverb] || `နေ့စဉ်ဘဝမှာ “${meaning}” ဆိုတဲ့ သင်ခန်းစာနဲ့ သက်ဆိုင်တဲ့ အခြေအနေကို စဉ်းစားကြည့်ပါ။`
 }
 
 export const furtherEnglishProverbs: Entry[] = [
@@ -783,7 +830,85 @@ export const v35EnglishCandidates: Entry[] = [
   {proverb: "You win some, you lose some", meaning: "အောင်မြင်မှုနှင့် ရှုံးနိမ့်မှု နှစ်မျိုးလုံး ကြုံရတတ်ခြင်း", emoji: "🎲"},
 ]
 
-const rawProverbs = [...proverbBank, ...additionalEnglishProverbs, ...extendedEnglishProverbs, ...moreMyanmarProverbs, ...moreEnglishProverbs, ...furtherEnglishProverbs, ...newMyanmarProverbs, ...newEnglishProverbs, ...expandedMyanmarProverbs, ...furtherMyanmarProverbs, ...communityMyanmarProverbs, ...communityEnglishProverbs, ...v23MyanmarProverbs, ...commonUseMyanmarProverbs, ...everydayMyanmarProverbs, ...curatedCommonProverbs, ...v31EverydayEnglishProverbs, ...v32MyanmarProverbs, ...v32EnglishProverbs, ...v35MyanmarCandidates, ...v35EnglishCandidates]
+export const v45VerifiedEnglishProverbs: Entry[] = [
+  {proverb: "ပညာရှိ သတိဖြစ်ခဲ", meaning: "ပညာရှိသူပင် အမှားလုပ်မိနိုင်ခြင်း", emoji: "🧠"},
+  {proverb: "မသိလျှင် မေး၊ မစင်လျှင် ဆေး", meaning: "မသိသောအရာကို မေးမြန်းသင်ယူသင့်ခြင်း", emoji: "❓"},
+  {proverb: "အနာမရှိ အနာရှာ", meaning: "မရှိသောပြဿနာကို မလိုအပ်ဘဲ ဖန်တီးခြင်း", emoji: "🔎"},
+  {proverb: "ကျားမရှိရာ မြေခွေးဘုရင်", meaning: "ထူးချွန်သူမရှိချိန်တွင် အရည်အချင်းနည်းသူ ဦးဆောင်လာခြင်း", emoji: "🦊"},
+  {proverb: "စပါးလုံး တစ်ထောင်တွင် ဖျင်းတစ်လုံးပါ", meaning: "အများထဲတွင် ချို့ယွင်းချက်အနည်းငယ် ရှိနိုင်ခြင်း", emoji: "🌾"},
+  {proverb: "လူမိုက်နှင့် ငြင်းခုံခြင်းထက် တိတ်ဆိတ်ခြင်းကောင်း", meaning: "မသင့်တော်သော အငြင်းပွားမှုကို ရှောင်သင့်ခြင်း", emoji: "🤫"},
+  {proverb: "ကြိုးစားလျှင် ဘုရားဖြစ်", meaning: "ကြိုးစားအားထုတ်မှုဖြင့် မြင့်မားသောရည်မှန်းချက် ရနိုင်ခြင်း", emoji: "💪"},
+  {proverb: "တစ်ယောက်အားနှင့် မရ၊ တစ်သောင်းအားနှင့် ရ", meaning: "ပူးပေါင်းအားထုတ်ခြင်းက အလုပ်ကြီးကို ပြီးမြောက်စေခြင်း", emoji: "👥"},
+  {proverb: "ဆင်ပိန် ကျွဲလောက်", meaning: "အင်အားကြီးသူ အားနည်းချိန်တွင်ပင် အခြားသူထက် သာနိုင်ခြင်း", emoji: "🐘"},
+  {proverb: "ခွေးဟောင်တိုင်း ထကြည့်လျှင် အိပ်ရေးပျက်", meaning: "ဝေဖန်သံတိုင်းကို တုံ့ပြန်နေလျှင် အလုပ်မပြီးနိုင်ခြင်း", emoji: "🐕"},
+  {proverb: "အပင်မြင့်လျှင် လေတိုက်ခံရ", meaning: "အောင်မြင်သူသည် ဝေဖန်မှု ပိုခံရတတ်ခြင်း", emoji: "🌳"},
+  {proverb: "တစ်ကျွန်းတစ်နိုင်ငံ တစ်ယောက်တည်းမင်း", meaning: "မိမိနယ်ပယ်ကျဉ်းတွင်သာ အာဏာရှိခြင်း", emoji: "👑"},
+  {proverb: "ဘုရားပြီး ငြမ်းဖျက်", meaning: "အကူအညီရပြီးနောက် ကူညီသူကို မေ့လျော့ခြင်း", emoji: "🛠️"},
+  {proverb: "အရိုးကြေကြေ အရေခန်းခန်း", meaning: "အလွန်ကြိုးစားပြီး မလျှော့ဘဲ ဆောင်ရွက်ခြင်း", emoji: "💪"},
+  {proverb: "လူစွမ်းကောင်း မဟုတ် လူအများကောင်း", meaning: "ပူးပေါင်းလုပ်ဆောင်ခြင်း၏ အရေးပါမှု", emoji: "🤝"},
+  {proverb: "မြွေမသေ တုတ်မကျိုး", meaning: "နှစ်ဖက်စလုံး မထိခိုက်အောင် ဖြေရှင်းခြင်း", emoji: "🐍"},
+  {proverb: "ဆီကို ရေချိုး ဆေးရိုး မီးလှုံ", meaning: "အရင်းအမြစ်ကို မသင့်တော်စွာ ဖြုန်းတီးခြင်း", emoji: "🛢️"},
+  {proverb: "မိုးမရွာခင် ထီးဆောင်း", meaning: "ပြဿနာမဖြစ်မီ ကြိုတင်ပြင်ဆင်ခြင်း", emoji: "☂️"},
+  {proverb: "ရေမရှိ ရေရှာ၊ မီးမရှိ မီးရှာ", meaning: "လိုအပ်သောအရာကို အချိန်မီ ကြိုတင်ရှာဖွေသင့်ခြင်း", emoji: "💧"},
+  {proverb: "ကြောင်အို ကြွက်မလေး", meaning: "အတွေ့အကြုံရှိသူကို အလွယ်တကူ မလှည့်စားနိုင်ခြင်း", emoji: "🐈"},
+  {proverb: "နွားကွဲ ကျားဆွဲ", meaning: "စည်းလုံးမှုမရှိလျှင် အခြားသူအနိုင်ယူနိုင်ခြင်း", emoji: "🐂"},
+  {proverb: "တစ်ယောက်ကောင်းကြောင့် တစ်ရွာလုံးကောင်း", meaning: "လူတစ်ဦး၏ ကောင်းမှုက လူအများကို အကျိုးပြုနိုင်ခြင်း", emoji: "🏘️"},
+  {proverb: "ရေမစီးသော ချောင်း", meaning: "တိုးတက်မှုမရှိဘဲ ရပ်တန့်နေခြင်း", emoji: "🏞️"},
+  {proverb: "အပြောလွယ် အလုပ်ခက်", meaning: "ပြောရလွယ်သော်လည်း လက်တွေ့လုပ်ရန် ခက်ခဲခြင်း", emoji: "🛠️"},
+  {proverb: "တစ်နေ့တစ်ခြား တိုးတက်", meaning: "နေ့စဉ်ကြိုးစားမှုဖြင့် တိုးတက်လာခြင်း", emoji: "📈"},
+  {proverb: "မုသားမပါ လင်္ကာမချော", meaning: "ဇာတ်လမ်းအလှအပအတွက် ချဲ့ကားတင်ပြတတ်ခြင်း", emoji: "📜"},
+  {proverb: "ကိုယ်ထင် ကုတင်ရွှေနန်း", meaning: "မိမိအခြေအနေကို အမှန်ထက် ပိုကောင်းသည်ဟု ထင်မြင်ခြင်း", emoji: "🛏️"},
+  {proverb: "ခေါင်းတစ်လုံးနှင့် ဉာဏ်တစ်လုံး", meaning: "လူတိုင်းတွင် ကိုယ်ပိုင်အတွေးအခေါ် ရှိခြင်း", emoji: "🧠"},
+  {proverb: "ရေတိမ်မှာ နစ်", meaning: "လွယ်ကူသည့်အရာတွင် မထင်မှတ်ဘဲ အမှားလုပ်မိခြင်း", emoji: "💧"},
+  {proverb: "မိုးပေါ်ထောင်ပစ် မြေကြီးကျ", meaning: "မိမိလုပ်ရပ်၏ အကျိုးဆက်သည် မိမိထံ ပြန်ရောက်လာနိုင်ခြင်း", emoji: "🏹"},
+  {proverb: "တစ်ပင်တည်းနှင့် တောမဖြစ်", meaning: "လူတစ်ဦးတည်းဖြင့် အလုပ်ကြီး မပြီးနိုင်ခြင်း", emoji: "🌲"},
+  {proverb: "ကျွဲနှစ်ကောင်ခတ်ရာ မြေစာပင်ကြေ", meaning: "အင်အားကြီးသူနှစ်ဦး၏ ပဋိပက္ခကြောင့် အားနည်းသူများ ထိခိုက်ခြင်း", emoji: "🐃"},
+  {proverb: "သွေးနီးရာ စု", meaning: "ရင်းနှီးသောသူများ အချင်းချင်း စုဝေးကူညီတတ်ခြင်း", emoji: "❤️"},
+  {proverb: "လက်မလွန်ခင် ပြန်ဆုတ်", meaning: "အခြေအနေမဆိုးခင် ရပ်တန့်သင့်ခြင်း", emoji: "✋"},
+  {proverb: "ဆန်ကုန်မြေလေး", meaning: "အကျိုးမပြုဘဲ အရင်းအမြစ်ကို ဖြုန်းတီးနေသူ", emoji: "🌾"},
+  {proverb: "အပေါ်ယံ ရွှေမှုန်ကြဲ", meaning: "အပြင်ပန်းကောင်းသော်လည်း အတွင်းပိုင်းမကောင်းနိုင်ခြင်း", emoji: "✨"},
+  {proverb: "A bad penny always turns up", meaning: "မလိုလားအပ်သော လူ သို့မဟုတ် ပြဿနာဟောင်းသည် ပြန်ပေါ်လာတတ်ခြင်း", emoji: "🪙"},
+  {proverb: "A man is known by the company he keeps", meaning: "ပေါင်းသင်းသူများက လူတစ်ဦး၏ အကျင့်စရိုက်ကို ထင်ဟပ်နိုင်ခြင်း", emoji: "👥"},
+  {proverb: "Do not cast pearls before swine", meaning: "တန်ဖိုးမသိသူထံ တန်ဖိုးရှိသောအရာကို မဖြုန်းသင့်ခြင်း", emoji: "🦪"},
+  {proverb: "Do not change horses in midstream", meaning: "အရေးကြီးအလုပ်လုပ်နေစဉ် ခေါင်းဆောင်မှုကို မလိုအပ်ဘဲ မပြောင်းသင့်ခြင်း", emoji: "🐎"},
+  {proverb: "Do not cry over spilled milk", meaning: "ပြန်မပြင်နိုင်သောအမှားအတွက် အချိန်ကြာကြာ ဝမ်းမနည်းသင့်ခြင်း", emoji: "🥛"},
+  {proverb: "Do not look a gift horse in the mouth", meaning: "လက်ဆောင်ရသည့်အရာကို အပြစ်ရှာလွန်ခြင်း မပြုသင့်ခြင်း", emoji: "🎁"},
+  {proverb: "It is a long lane that has no turning", meaning: "ခက်ခဲသောအခြေအနေတစ်ခုလည်း တစ်နေ့တွင် ပြောင်းလဲနိုင်ခြင်း", emoji: "🛣️"},
+  {proverb: "Lightning never strikes twice in the same place", meaning: "ရှားပါးသောဖြစ်ရပ်တစ်ခု ထပ်ဖြစ်ရန် မလွယ်ဟု ယူဆတတ်ခြင်း", emoji: "⚡"},
+  {proverb: "Never judge a man until you have walked a mile in his shoes", meaning: "သူတစ်ပါးအခြေအနေကို ကိုယ်တိုင်နားမလည်မီ မဝေဖန်သင့်ခြင်း", emoji: "👞"},
+  {proverb: "One man's trash is another man's treasure", meaning: "လူတစ်ဦးအတွက် အသုံးမဝင်သည့်အရာသည် အခြားသူအတွက် တန်ဖိုးရှိနိုင်ခြင်း", emoji: "💎"},
+  {proverb: "The cobbler's children have no shoes", meaning: "မိမိလုပ်ငန်းကျွမ်းကျင်သော်လည်း မိသားစုအတွက် လစ်ဟင်းတတ်ခြင်း", emoji: "👞"},
+  {proverb: "The longest journey begins with a single step", meaning: "ခရီးရှည်သည် ပထမခြေလှမ်းမှ စတင်ရခြင်း", emoji: "👣"},
+  {proverb: "There is no accounting for taste", meaning: "လူတစ်ဦးချင်းစီ၏ ကြိုက်နှစ်သက်မှု ကွဲပြားခြင်း", emoji: "🎨"},
+  {proverb: "There is no honor among thieves", meaning: "မရိုးသားသူများအကြား ယုံကြည်မှု မတည်မြဲတတ်ခြင်း", emoji: "🎭"},
+  {proverb: "Too many chiefs and not enough Indians", meaning: "ညွှန်ကြားသူများပြီး လက်တွေ့လုပ်သူနည်းလျှင် အလုပ်မပြီးနိုင်ခြင်း", emoji: "👥"},
+  {proverb: "What is good for the goose is good for the gander", meaning: "တစ်ဦးအတွက် သတ်မှတ်သောစည်းမျဉ်းကို အခြားသူအတွက်လည်း တူညီစွာ အသုံးချသင့်ခြင်း", emoji: "🪿"},
+  {proverb: "When the cat is away, the mice will play", meaning: "ကြီးကြပ်သူမရှိချိန်တွင် စည်းကမ်းလျော့ရဲတတ်ခြင်း", emoji: "🐭"},
+  {proverb: "You cannot please everyone", meaning: "လူတိုင်းစိတ်တိုင်းကျအောင် မလုပ်နိုင်ခြင်း", emoji: "🙂"},
+  {proverb: "You cannot put toothpaste back in the tube", meaning: "ပြောပြီးသောစကား သို့မဟုတ် လုပ်ပြီးသောအရာကို ပြန်ရုပ်သိမ်းရန် ခက်ခဲခြင်း", emoji: "🪥"},
+  {proverb: "You make your own luck", meaning: "ကြိုးစားပြင်ဆင်မှုက အခွင့်အရေးကို ဖန်တီးပေးနိုင်ခြင်း", emoji: "🍀"},
+  {proverb: "The squeaky wheel gets the oil", meaning: "လိုအပ်ချက်ကို ပြောဆိုသူက အကူအညီရနိုင်ခြင်း", emoji: "⚙️"},
+  {proverb: "You can catch more flies with honey than with vinegar", meaning: "ချိုသာစွာ ပြောဆိုခြင်းက ရိုင်းစိုင်းခြင်းထက် ပိုထိရောက်ခြင်း", emoji: "🍯"},
+  {proverb: "Don't cross the bridge until you come to it", meaning: "မကြုံရသေးသောပြဿနာအတွက် အလွန်အကျွံ မပူပန်သင့်ခြင်း", emoji: "🌉"},
+  {proverb: "A cat has nine lives", meaning: "အန္တရာယ်ကြားမှ ထပ်ခါတလဲလဲ လွတ်မြောက်နိုင်ခြင်း", emoji: "🐈"},
+  {proverb: "The more things change, the more they stay the same", meaning: "အပြောင်းအလဲများရှိသော်လည်း အခြေခံအခြေအနေများ မပြောင်းတတ်ခြင်း", emoji: "🔄"},
+  {proverb: "Do not teach your grandmother to suck eggs", meaning: "အတွေ့အကြုံရှိသူကို သိပြီးသားအရာ မလိုအပ်ဘဲ မသင်ပေးသင့်ခြင်း", emoji: "🥚"},
+  {proverb: "The darkest hour is just before the dawn", meaning: "အခက်ခဲဆုံးအချိန်ပြီးနောက် ကောင်းမွန်မှုရောက်လာနိုင်ခြင်း", emoji: "🌄"},
+  {proverb: "The shoemaker always goes barefoot", meaning: "မိမိအလုပ်ကို ကျွမ်းကျင်သော်လည်း ကိုယ်ပိုင်လိုအပ်ချက်ကို လစ်ဟင်းတတ်ခြင်း", emoji: "👞"},
+  {proverb: "A little learning is a dangerous thing", meaning: "အသိပညာအနည်းငယ်ဖြင့် အရာအားလုံးကို သိသည်ဟု မထင်သင့်ခြင်း", emoji: "📚"},
+  {proverb: "The devil makes work for idle hands", meaning: "အလုပ်မရှိဘဲ နေသူသည် မသင့်တော်သောအလုပ်များ လုပ်မိနိုင်ခြင်း", emoji: "👐"},
+  {proverb: "An idle brain is the devil’s workshop", meaning: "အလုပ်မရှိဘဲ နေလျှင် မကောင်းသောအတွေးများ ဝင်လာနိုင်ခြင်း", emoji: "🧠"},
+]
+
+// Four additional established English proverbs; appended to preserve all existing progress IDs.
+export const restoredEnglishProverbs: Entry[] = [
+  {proverb: 'A fish rots from the head down', meaning: 'ခေါင်းဆောင်မှုမကောင်းလျှင် အဖွဲ့အစည်းတစ်ခုလုံး ထိခိုက်နိုင်ခြင်း', emoji: '🐟'},
+  {proverb: 'The ends do not justify the means', meaning: 'ရည်ရွယ်ချက်ကောင်းရှိရုံဖြင့် မမှန်ကန်သောနည်းလမ်းကို လက်ခံ၍မရခြင်း', emoji: '⚖️'},
+  {proverb: 'A smooth sea never made a skilled sailor', meaning: 'အခက်အခဲများကို ရင်ဆိုင်ကျော်လွှားခြင်းဖြင့် အတွေ့အကြုံနှင့် ကျွမ်းကျင်မှုရခြင်း', emoji: '⛵'},
+  {proverb: 'The chickens have come home to roost', meaning: 'အတိတ်က လုပ်ရပ်များ၏ အကျိုးဆက်ကို နောက်ဆုံးတွင် ပြန်ခံစားရခြင်း', emoji: '🐔'},
+]
+
+const rawProverbs = [...proverbBank, ...additionalEnglishProverbs, ...extendedEnglishProverbs, ...moreMyanmarProverbs, ...moreEnglishProverbs, ...furtherEnglishProverbs, ...newMyanmarProverbs, ...newEnglishProverbs, ...expandedMyanmarProverbs, ...furtherMyanmarProverbs, ...communityMyanmarProverbs, ...communityEnglishProverbs, ...v23MyanmarProverbs, ...commonUseMyanmarProverbs, ...everydayMyanmarProverbs, ...curatedCommonProverbs, ...v31EverydayEnglishProverbs, ...v32MyanmarProverbs, ...v32EnglishProverbs, ...v35MyanmarCandidates, ...v35EnglishCandidates, ...v45VerifiedEnglishProverbs, ...restoredEnglishProverbs]
 const uniqueProverbs = new Map<string, Entry>()
 for (const entry of rawProverbs) {
  const key = entry.proverb.normalize('NFC').trim().toLocaleLowerCase()
@@ -802,7 +927,7 @@ export function bankForLanguage(language: GameLanguage): Entry[] {
   return languageBanks[language]
 }
 export function levelCount(language: GameLanguage): number {
-  return Math.floor(bankForLanguage(language).length / QUESTIONS_PER_LEVEL)
+  return Math.ceil(bankForLanguage(language).length / QUESTIONS_PER_LEVEL)
 }
 // Curated clue pairs: only literal, recognizable images are used for picture puzzles.
 // Each journey still uses a distinct proverb per question, even across question formats.
@@ -844,8 +969,113 @@ export const pictureClues: Record<string, [string, string]> = {
  'Strike while the iron is hot':['🔥','🔨'],
 }
 
+// Word clues are an additional presentation mode. Original picture puzzles remain intact.
+export const wordClues: Record<string, [string, string]> = {
+ "ကြက်ကန်း ဆန်အိုးတိုး": ["ကြက်", "ဆန်"],
+ "ဝါးလုံးခေါင်းထဲ လသာ": ["ဝါးလုံး", "လမင်း"],
+ "ရေတွင်းထဲက ဖား": ["ရေတွင်း", "ဖား"],
+ "ကြောင်မရှိ ကြွက်ထ": ["ကြောင်", "ကြွက်"],
+ "မိုးရွာတုန်း ရေခံ": ["မိုး", "ရေ"],
+ "တစ်ချက်ခုတ် နှစ်ချက်ပြတ်": ["တစ်ချက်", "နှစ်ချက်"],
+ "ပညာရွှေအိုး လူမခိုး": ["ပညာ", "ရွှေအိုး"],
+ "ဆင်သေကို ဆိတ်သားရေနှင့် ဖုံး": ["ဆင်", "ဆိတ်သားရေ"],
+ "ငါးခုံးမတစ်ကောင်ကြောင့် တစ်လှေလုံးပုပ်": ["ငါး", "လှေ"],
+ "သစ်တစ်ပင်တည်းနှင့် တောမဖြစ်": ["သစ်ပင်", "တော"],
+ "အုတ်တစ်ချပ် သဲတစ်ပွင့်": ["အုတ်", "သဲ"],
+ "မီးလောင်ရာ လေပင့်": ["မီး", "လေ"],
+ "သဲထဲရေသွန်": ["သဲ", "ရေ"],
+ "ဆင်ကန်းတောတိုး": ["ဆင်", "တော"],
+ "နွားကွဲ ကျားကိုက်": ["နွား", "ကျား"],
+ "အပင်မြင့်လေ လေတိုက်လေ": ["အပင်", "လေ"],
+ "ပုရွက်ဆိတ်တောင် ပုံကြီးချဲ့": ["ပုရွက်ဆိတ်", "ပုံကြီး"],
+ "ငါးစိမ်းမြင် ငါးကင်ပစ်": ["ငါးစိမ်း", "ငါးကင်"],
+ "မိကျောင်းမင်း ရေခင်းပြ": ["မိကျောင်း", "ရေ"],
+ "ကျားလိုက်မှ တုတ်ခုတ်": ["ကျား", "တုတ်"],
+ "လသာတုန်း ဗိုင်းငင်": ["လမင်း", "ဗိုင်း"],
+ "အချိန်နှင့် ဒီရေသည် လူကိုမစောင့်": ["အချိန်", "ဒီရေ"],
+ "အပ်တစ်ချောင်းပျောက် ပုဆိုးတစ်ထည်လှန်": ["အပ်", "ပုဆိုး"],
+ "ပွဲလန့်တုန်း ဖျာခင်း": ["ပွဲ", "ဖျာ"],
+ "ရေစီးရာ ရေလိုက်": ["ရေစီး", "ရေလိုက်"],
+ "A bird in the hand is worth two in the bush": ["bird", "hand"],
+ "The early bird catches the worm": ["bird", "worm"],
+ "Don’t judge a book by its cover": ["book", "cover"],
+ "An apple a day keeps the doctor away": ["apple", "doctor"],
+ "Every rose has its thorn": ["rose", "thorn"],
+ "A penny saved is a penny earned": ["penny", "savings"],
+ "Strike while the iron is hot": ["iron", "heat"],
+ "A picture is worth a thousand words": ["picture", "words"],
+ "When one door closes, another opens": ["door", "opening"],
+ "You can lead a horse to water, but you cannot make it drink": ["horse", "water"],
+ "Don’t put all your eggs in one basket": ["eggs", "basket"],
+ "Birds of a feather flock together": ["birds", "feathers"],
+ "A journey of a thousand miles begins with a single step": ["journey", "step"],
+ "Time is money": ["time", "money"],
+ "Knowledge is power": ["knowledge", "power"],
+}
+
 // v0.33: contextual examples reviewed for concrete everyday situations.
 export const contextualLearningExamples: Record<string, string> = {
+  "လက်ဖက်ကောင်း စားချင် ပလောင်တောင်တက်နှေးစေ": "ဥပမာ — လက်ရာကောင်းတဲ့ ပန်းချီကားတစ်ချပ် ရချင်လို့ နေ့တိုင်း အချိန်ပေးလေ့ကျင့်သည်။",
+  "သွေးနီးမှ သားစပ်": "ဥပမာ — အဝေးမှာနေတဲ့ ဆွေမျိုးကို မတွေ့တာကြာလို့ ရင်းနှီးမှုလျော့လာသဖြင့် အဆက်အသွယ်ပြန်လုပ်သည်။",
+  "တစ်ရွာမပြောင်း သူကောင်းမဖြစ်": "ဥပမာ — အလုပ်သစ်မှာ အတွေ့အကြုံအသစ်တွေ ရရှိပြီး အရင်ကထက် ပိုတိုးတက်လာသည်။",
+  "အပ်တစ်ချောင်းပျောက် ပုဆိုးတစ်ထည်လှန်": "ဥပမာ — သော့တစ်ချောင်းပျောက်တာကို အိမ်တစ်အိမ်လုံး ရှာဖွေပြီး နောက်ဆုံး အိတ်ထဲမှာ တွေ့သည်။",
+  "လူမိုက်နှင့်ငွေ အတူမနေ": "ဥပမာ — အသုံးစရိတ်မစီမံတတ်သူက လစာရပြီး ရက်အနည်းငယ်အတွင်း ငွေအကုန်သုံးပစ်သည်။",
+  "ပွဲပြီး မီးသေ": "ဥပမာ — ပြိုင်ပွဲပြီးသွားတာနဲ့ အရင်က အငြင်းပွားခဲ့တဲ့အကြောင်းကို မပြောကြတော့။",
+  "Do not bite the hand that feeds you": "ဥပမာ — သင်ကြားကူညီပေးနေတဲ့ ဆရာကို အကြောင်းမဲ့ မထီမဲ့မြင် မပြုသင့်ပါ။",
+  "Every little helps": "ဥပမာ — တစ်ယောက်က စာအုပ်တစ်အုပ်စီ လှူပေးကြတော့ စာကြည့်တိုက်အတွက် စာအုပ်များစွာ စုမိသည်။",
+  "First come, first served": "ဥပမာ — လက်မှတ်ဝယ်တဲ့ တန်းစီရာမှာ အရင်ရောက်သူကို အရင်ဝန်ဆောင်မှုပေးသည်။",
+  "If you want something done right, do it yourself": "ဥပမာ — ကိုယ့်အတွက် အရေးကြီးတဲ့ လျှောက်လွှာကို အခြားသူအပေါ်မမှီခိုဘဲ ကိုယ်တိုင်စစ်ဆေးဖြည့်သည်။",
+  "Little by little, a little becomes a lot": "ဥပမာ — နေ့စဉ် ငွေနည်းနည်းစီ စုထားရာ လအနည်းငယ်အကြာမှာ လိုချင်တဲ့စာအုပ် ဝယ်နိုင်သည်။",
+  "One good turn deserves another": "ဥပမာ — အိမ်စာကူရှင်းပေးဖူးတဲ့ မိတ်ဆွေ အခက်အခဲကြုံတော့ ကိုယ်က ပြန်ကူညီသည်။",
+  "The more you learn, the more you earn": "ဥပမာ — ကွန်ပျူတာကျွမ်းကျင်မှု ထပ်သင်ယူပြီး အလုပ်အကိုင်အခွင့်အလမ်း ပိုရလာသည်။",
+  "An ounce of prevention is worth a pound of cure": "ဥပမာ — မိုးမရွာခင် အိမ်ခေါင်မိုးပေါက်ကို ပြင်ထားလို့ နောက်ပိုင်း ရေစိမ့်ပျက်စီးမှု မဖြစ်ခဲ့။",
+  "Better together than apart": "ဥပမာ — အဖွဲ့ဝင်တွေ တာဝန်ခွဲလုပ်ကြတော့ စာသင်ခန်းပြင်ဆင်မှု မြန်မြန်ပြီးသည်။",
+  "Do not put off until tomorrow what you can do today": "ဥပမာ — ဒီနေ့လုပ်နိုင်တဲ့ အိမ်စာကို မနက်ဖြန်ထိ မရွှေ့ဘဲ ပြီးအောင်လုပ်သည်။",
+  "Too little, too late": "ဥပမာ — ရေယိုနေတဲ့ပိုက်ကို လုံးဝပျက်သွားမှ ပြင်ဖို့ ကြိုးစားတော့ ပျက်စီးမှုများနေပြီ။",
+  "When one door closes, another opens": "ဥပမာ — အလုပ်တစ်ခုမရပေမယ့် သင်တန်းအသစ်တက်ပြီး အခြားအလုပ်ကောင်းတစ်ခု ရလာသည်။",
+  "You cannot teach an old dog new tricks": "ဥပမာ — စနစ်ဟောင်းနဲ့ အကျင့်ပါနေသူက ဆော့ဖ်ဝဲအသစ်ကို ပြောင်းသုံးဖို့ အချိန်ယူရသည်။",
+  "The proof of the pudding is in the eating": "ဥပမာ — ကြော်ငြာကောင်းရုံနဲ့ မဆုံးဖြတ်ဘဲ ပစ္စည်းကို တကယ်စမ်းသုံးကြည့်မှ အရည်အသွေးသိရသည်။",
+  "တစ်ပင်လဲမူ တစ်ပင်ထူ": "ဥပမာ — အဖွဲ့ခေါင်းဆောင်တစ်ယောက် အနားယူသွားတော့ နောက်တစ်ယောက်က တာဝန်ဆက်ယူသည်။",
+  "မီးခိုးမထွက် မီးမရှိ": "ဥပမာ — အတန်းထဲမှာ ပြဿနာရှိတယ်လို့ ကြားရတော့ အကြောင်းရင်းရှိမရှိ သေချာစုံစမ်းသည်။",
+  "နီးလျက်နဲ့ ဝေး": "ဥပမာ — အိမ်ချင်းကပ်နေကြပေမယ့် အလုပ်များလို့ နှစ်အတော်ကြာ မတွေ့ဖြစ်ကြ။",
+  "ရောမရောက် ရောမလိုကျင့်": "ဥပမာ — နိုင်ငံခြားခရီးသွားရာမှာ ဒေသခံတွေရဲ့ ယဉ်ကျေးမှုနဲ့ စည်းကမ်းကို လေးစားလိုက်နာသည်။",
+  "All good things must come to an end": "ဥပမာ — ပျော်စရာ အားလပ်ရက်ပြီးသွားတော့ နောက်နေ့ အလုပ်ပြန်တက်ရသည်။",
+  "Blood is thicker than water": "ဥပမာ — အခက်အခဲကြုံချိန် မိသားစုဝင်တွေ အချင်းချင်း အားပေးကူညီကြသည်။",
+  "Curiosity killed the cat": "ဥပမာ — မသိတဲ့ လျှပ်စစ်ပစ္စည်းကို စမ်းဖွင့်ကြည့်မိလို့ အန္တရာယ်ဖြစ်နိုင်သည်။",
+  "Half a loaf is better than none": "ဥပမာ — လိုချင်တဲ့စာအုပ်အကုန် မဝယ်နိုင်သေးပေမယ့် အရေးကြီးဆုံးတစ်အုပ်ကို အရင်ဝယ်သည်။",
+  "Hope for the best, prepare for the worst": "ဥပမာ — ခရီးအဆင်ပြေမယ်လို့ မျှော်လင့်ပေမယ့် မိုးကာနဲ့ အရေးပေါ်ပစ္စည်းတွေ ယူသွားသည်။",
+  "If the shoe fits, wear it": "ဥပမာ — ဝေဖန်ချက်က ကိုယ့်အပြုအမူနဲ့ တကယ်ကိုက်ညီနေရင် ပြင်ဆင်ဖို့ စဉ်းစားသင့်သည်။",
+  "It is no use crying over spilled milk": "ဥပမာ — ဖျက်မိတဲ့ဖိုင်ကို ပြန်မရတော့လို့ ဝမ်းနည်းနေမယ့်အစား နောက်တစ်ကြိမ် Backup လုပ်သည်။",
+  "Never judge a person by appearances": "ဥပမာ — ဝတ်စားပုံရိုးရိုးဖြစ်ပေမယ့် အလွန်ကျွမ်းကျင်တဲ့ ဆရာတစ်ယောက် ဖြစ်နိုင်သည်။",
+  "No man is an island": "ဥပမာ — ပရောဂျက်ခက်ခဲလာတော့ တစ်ယောက်တည်းမလုပ်ဘဲ အဖွဲ့သားတွေကို အကူအညီတောင်းသည်။",
+  "One swallow does not make a summer": "ဥပမာ — စာမေးပွဲတစ်ကြိမ် အမှတ်ကောင်းရုံနဲ့ အမြဲအောင်မြင်မယ်လို့ မသတ်မှတ်သင့်။",
+  "People who live in glass houses should not throw stones": "ဥပမာ — ကိုယ်တိုင်လည်း အချိန်နောက်ကျတတ်သူက သူများနောက်ကျတာကို အမြဲအပြစ်မတင်သင့်။",
+  "Strike while the iron is hot": "ဥပမာ — ပညာသင်ဆုလျှောက်ခွင့် ဖွင့်ထားချိန်မှာ သတ်မှတ်ရက်မကျော်ခင် လျှောက်သည်။",
+  "The apple does not fall far from the tree": "ဥပမာ — မိဘလိုပဲ သားသမီးကလည်း ဂီတကို ဝါသနာပါပြီး တူရိယာတီးတတ်လာသည်။",
+  "The devil is in the details": "ဥပမာ — စာချုပ်ကို အကြမ်းဖျင်းဖတ်ပြီး လက်မှတ်မထိုးဘဲ အသေးစိတ်စည်းကမ်းတွေကို စစ်သည်။",
+  "There is safety in numbers": "ဥပမာ — ညနေခင်းတောလမ်းလျှောက်ရာမှာ တစ်ယောက်တည်းထက် အဖွဲ့လိုက်သွားကြသည်။",
+  "Variety is the spice of life": "ဥပမာ — နေ့တိုင်း တူညီတဲ့လေ့ကျင့်ခန်းမလုပ်ဘဲ တစ်ခါတစ်ရံ ရေကူးခြင်းနဲ့ စက်ဘီးစီးခြင်း ပြောင်းလုပ်သည်။",
+  "You can lead a horse to water, but you cannot make it drink": "ဥပမာ — သူငယ်ချင်းကို သင်တန်းအကြောင်း ပြောပြနိုင်ပေမယ့် တက်မတက်က သူ့ဆုံးဖြတ်ချက်ပဲဖြစ်သည်။",
+  "ပုရွက်ဆိတ်တောင် ပုံကြီးချဲ့": "ဥပမာ — အသေးအဖွဲအမှားတစ်ခုကို အလွန်ကြီးမားတဲ့ပြဿနာလို ပြောနေကြသည်။",
+  "တစ်နေ့တစ်လံ ပုဂံဘယ်ပြေးမလဲ": "ဥပမာ — နေ့တိုင်း စာမျက်နှာနည်းနည်းစီ ဖတ်သွားတော့ စာအုပ်ကြီးတစ်အုပ် ပြီးသွားသည်။",
+  "ဆင်ဖြူတော်မှီ ကြံစုပ်": "ဥပမာ — ကျွမ်းကျင်တဲ့ဆရာနဲ့ အတူလုပ်ရလို့ အတွေ့အကြုံကောင်းတွေ ရရှိသည်။",
+  "ငါးကြင်းဆီနှင့် ငါးကြင်းကြော်": "ဥပမာ — အဖွဲ့ရဲ့ ရန်ပုံငွေကိုပဲ သုံးပြီး အဖွဲ့အတွက် ဆုလက်ဆောင်ဝယ်ပေးသည်။",
+  "လှေနံနှစ်ဖက်နင်း": "ဥပမာ — ပြိုင်ဘက်အသင်းနှစ်သင်းလုံးကို ကတိပေးထားလို့ ယုံကြည်မှု ပျက်စီးသွားသည်။",
+  "ခွေးဟောင်တိုင်း ထမကြည့်နှင့်": "ဥပမာ — အင်တာနက်က ဝေဖန်ချက်တိုင်းကို ပြန်တုံ့ပြန်မနေဘဲ ကိုယ့်အလုပ်ကို ဆက်လုပ်သည်။",
+  "အနာသိ ဆေးရှိ": "ဥပမာ — အမှားရဲ့ အကြောင်းရင်းကို သိလာတော့ ဖြေရှင်းနည်းကို ရှာနိုင်သည်။",
+  "သဲထဲရေသွန်": "ဥပမာ — မပြင်ဆင်ချင်သူကို အကြံပေးတာ အကြိမ်ကြိမ်ဖြစ်ပေမယ့် အကျိုးမထူး။",
+  "မီးလောင်ရာ လေပင့်": "ဥပမာ — သူငယ်ချင်းနှစ်ယောက် ရန်ဖြစ်နေချိန်မှာ ပိုဆိုးစေမယ့်စကားကို ထပ်ပြောသည်။",
+  "မြွေပူရာ ကင်းမှောင့်": "ဥပမာ — စာမေးပွဲမအောင်လို့ စိတ်ညစ်နေချိန်မှာ ဖုန်းပါပျောက်သွားသည်။",
+  "ငါးစိမ်းမြင် ငါးကင်ပစ်": "ဥပမာ — အခွင့်အရေးအသစ်မြင်တာနဲ့ ရှိပြီးသားအလုပ်ကောင်းကို ချက်ချင်းစွန့်ပစ်သည်။",
+  "တစ်ခါသေဖူး ပျဉ်ဖိုးနားလည်": "ဥပမာ — အွန်လိုင်းလိမ်လည်မှု တစ်ခါကြုံဖူးလို့ နောက်ပိုင်း မသိတဲ့လင့်ခ်တွေကို သတိထားသည်။",
+  "အမှိုက်ကစ ပြာသာဒ်မီးလောင်": "ဥပမာ — အသေးအဖွဲ စကားများရာကနေ အဖွဲ့နှစ်ဖွဲ့ကြား ပဋိပက္ခကြီး ဖြစ်သွားသည်။",
+  "ကံကိုယုံ၍ ဆူးပုံမနင်းနှင့်": "ဥပမာ — စာမေးပွဲကံကောင်းမယ်လို့ ယုံကြည်ပေမယ့် စာမကျက်ဘဲ မနေသင့်။",
+  "မရှိတာထက် မသိတာခက်": "ဥပမာ — အကူအညီရနိုင်တဲ့နေရာရှိပေမယ့် မသိလို့ အခွင့်အရေးလွတ်သွားသည်။",
+  "လက်ဖဝါးနှင့် နေကွယ်": "ဥပမာ — ထင်ရှားနေတဲ့ အမှားကို သက်သေအထောက်အထားရှိလျက် ဖုံးကွယ်ဖို့ ကြိုးစားသည်။",
+  "မြေစမ်း ခရမ်းပျိုး": "ဥပမာ — စီးပွားရေးအသစ်ကို ငွေအများကြီးမသုံးခင် သေးသေးလေး စမ်းလုပ်ကြည့်သည်။",
+  "ကိုယ့်မျက်ချေး ကိုယ်မမြင်": "ဥပမာ — ကိုယ်တိုင်လည်း အမှားလုပ်တတ်ပေမယ့် သူများအမှားကိုပဲ မြင်နေသည်။",
+  "အချိန်ရှိခိုက် လုံ့လစိုက်": "ဥပမာ — အားလပ်ချိန်ရှိတုန်း ဘာသာစကားသင်တန်းကို အချိန်မှန် တက်ရောက်သည်။",
+
   'The best things in life are free': 'ဥပမာ — မိသားစုနဲ့ အတူလမ်းလျှောက်ပြီး စကားပြောရတဲ့အချိန်က ငွေမကုန်ပေမယ့် အဖိုးတန်သည်။',
   'Beggars cannot be choosers': 'ဥပမာ — အကူအညီအဖြစ် ရထားတဲ့ စာအုပ်ဟောင်းကို အဖုံးအရောင်မကြိုက်လို့ ငြင်းမနေဘဲ အသုံးပြုလိုက်သည်။',
   'No news is good news': 'ဥပမာ — ခရီးသွားသူဆီက အရေးပေါ်ဖုန်းမလာလို့ အားလုံးအဆင်ပြေမယ်လို့ ယူဆထားသည်။',
@@ -944,9 +1174,79 @@ const burmeseHalves: Record<string, [string, string]> = {
  'အရိပ်နေနေ အခက်ချိုးချိုး':['အရိပ်နေနေ','အခက်ချိုးချိုး'],
  'အပင်မြင့်လေ လေတိုက်လေ':['အပင်မြင့်လေ','လေတိုက်လေ'],
  'ကြက်မတွန်လို့ မိုးမလင်း':['ကြက်မတွန်လို့','မိုးမလင်း'],
+ 'အိုးမလုံ အုံပွင့်':['အိုးမလုံ','အုံပွင့်'],
+ 'သွေးနီးမှ သားစပ်':['သွေးနီးမှ','သားစပ်'],
+ 'တစ်ရွာမပြောင်း သူကောင်းမဖြစ်':['တစ်ရွာမပြောင်း','သူကောင်းမဖြစ်'],
+ 'အပ်တစ်ချောင်းပျောက် ပုဆိုးတစ်ထည်လှန်':['အပ်တစ်ချောင်းပျောက်','ပုဆိုးတစ်ထည်လှန်'],
+ 'လူမိုက်နှင့်ငွေ အတူမနေ':['လူမိုက်နှင့်ငွေ','အတူမနေ'],
+ 'ပွဲပြီး မီးသေ':['ပွဲပြီး','မီးသေ'],
+ 'တစ်ပင်လဲမူ တစ်ပင်ထူ':['တစ်ပင်လဲမူ','တစ်ပင်ထူ'],
+ 'မီးခိုးမထွက် မီးမရှိ':['မီးခိုးမထွက်','မီးမရှိ'],
+ 'ရောမရောက် ရောမလိုကျင့်':['ရောမရောက်','ရောမလိုကျင့်'],
+ 'ပုရွက်ဆိတ်တောင် ပုံကြီးချဲ့':['ပုရွက်ဆိတ်တောင်','ပုံကြီးချဲ့'],
+ 'တစ်နေ့တစ်လံ ပုဂံဘယ်ပြေးမလဲ':['တစ်နေ့တစ်လံ','ပုဂံဘယ်ပြေးမလဲ'],
+ 'ဆင်ဖြူတော်မှီ ကြံစုပ်':['ဆင်ဖြူတော်မှီ','ကြံစုပ်'],
+ 'ငါးကြင်းဆီနှင့် ငါးကြင်းကြော်':['ငါးကြင်းဆီနှင့်','ငါးကြင်းကြော်'],
+ 'ခွေးဟောင်တိုင်း ထမကြည့်နှင့်':['ခွေးဟောင်တိုင်း','ထမကြည့်နှင့်'],
+ 'အနာသိ ဆေးရှိ':['အနာသိ','ဆေးရှိ'],
+ 'မီးလောင်ရာ လေပင့်':['မီးလောင်ရာ','လေပင့်'],
+ 'မြွေပူရာ ကင်းမှောင့်':['မြွေပူရာ','ကင်းမှောင့်'],
+ 'ငါးစိမ်းမြင် ငါးကင်ပစ်':['ငါးစိမ်းမြင်','ငါးကင်ပစ်'],
+ 'တစ်ခါသေဖူး ပျဉ်ဖိုးနားလည်':['တစ်ခါသေဖူး','ပျဉ်ဖိုးနားလည်'],
+ 'အိုးချင်းထား အိုးချင်းထိ':['အိုးချင်းထား','အိုးချင်းထိ'],
+ 'ဆရာမပြ နည်းမကျ':['ဆရာမပြ','နည်းမကျ'],
+ 'အမှိုက်ကစ ပြာသာဒ်မီးလောင်':['အမှိုက်ကစ','ပြာသာဒ်မီးလောင်'],
+ 'ကံကိုယုံ၍ ဆူးပုံမနင်းနှင့်':['ကံကိုယုံ၍','ဆူးပုံမနင်းနှင့်'],
+ 'မရှိတာထက် မသိတာခက်':['မရှိတာထက်','မသိတာခက်'],
+ 'အလုပ်မရှိ ကြောင်ရေချိုး':['အလုပ်မရှိ','ကြောင်ရေချိုး'],
+ 'ခဲမှန်ဖူးသော စာသူငယ်':['ခဲမှန်ဖူးသော','စာသူငယ်'],
+ 'ဆင်ပါးစပ် နှမ်းပက်':['ဆင်ပါးစပ်','နှမ်းပက်'],
+ 'အိမ်ကြက်ချင်း အိုးမဲသုတ်':['အိမ်ကြက်ချင်း','အိုးမဲသုတ်'],
+ 'တောမီးလောင် တောကြောင်လက်ခမောင်းခတ်':['တောမီးလောင်','တောကြောင်လက်ခမောင်းခတ်'],
+ 'ကြက်ဥအရောင် တိမ်တောင်သဖွယ်':['ကြက်ဥအရောင်','တိမ်တောင်သဖွယ်'],
+ 'လက်ဖဝါးနှင့် နေကွယ်':['လက်ဖဝါးနှင့်','နေကွယ်'],
+ 'မြေစမ်း ခရမ်းပျိုး':['မြေစမ်း','ခရမ်းပျိုး'],
+ 'ကြွက်သေတစ်ခု အရင်းပြ':['ကြွက်သေတစ်ခု','အရင်းပြ'],
+ 'တစ်လုတ်စားဖူး သူ့ကျေးဇူး':['တစ်လုတ်စားဖူး','သူ့ကျေးဇူး'],
+ 'ဝါးလုံးခေါင်းထဲ လသာ':['ဝါးလုံးခေါင်းထဲ','လသာ'],
+ 'ကိုယ့်မျက်ချေး ကိုယ်မမြင်':['ကိုယ့်မျက်ချေး','ကိုယ်မမြင်'],
+ 'အချိန်ရှိခိုက် လုံ့လစိုက်':['အချိန်ရှိခိုက်','လုံ့လစိုက်'],
+ 'ကြောင်ကို ချူဆွဲပေးမည့်သူ':['ကြောင်ကို','ချူဆွဲပေးမည့်သူ'],
+ 'ကောက်ရိုးပုံ စောင့်တဲ့ခွေး':['ကောက်ရိုးပုံ','စောင့်တဲ့ခွေး'],
+ 'ကိုယ့်ပေါင် ကိုယ်လှန်ထောင်း':['ကိုယ့်ပေါင်','ကိုယ်လှန်ထောင်း'],
+ 'စပါးလုံးထဲက ဆန်ကွဲ':['စပါးလုံးထဲက','ဆန်ကွဲ'],
+ 'ဆရာထက် တပည့်လက်စောင်းထက်':['ဆရာထက်','တပည့်လက်စောင်းထက်'],
+ 'တစ်ရွာလုံးနှင့် တစ်ယောက်':['တစ်ရွာလုံးနှင့်','တစ်ယောက်'],
+ 'နွားရှေ့ ထွန်ကျူး':['နွားရှေ့','ထွန်ကျူး'],
+ 'ပညာလို အိုသည်မရှိ':['ပညာလို','အိုသည်မရှိ'],
+ 'ပုဆိုးခြုံထဲက လက်သီးပြ':['ပုဆိုးခြုံထဲက','လက်သီးပြ'],
+ 'ယုန်ထောင် ကြောင်မိ':['ယုန်ထောင်','ကြောင်မိ'],
+ 'ရေငတ်တုန်း ရေတွင်းထဲကျ':['ရေငတ်တုန်း','ရေတွင်းထဲကျ'],
+ 'လှေကြုံစီး ခရီးကြုံလိုက်':['လှေကြုံစီး','ခရီးကြုံလိုက်'],
+ 'ဝါဆိုဝါခေါင် ရေဖောင်ဖောင်':['ဝါဆိုဝါခေါင်','ရေဖောင်ဖောင်'],
+ 'သစ်ပင်ကြီး အရိပ်ကောင်း':['သစ်ပင်ကြီး','အရိပ်ကောင်း'],
+ 'အကောင်ကြီး အမြီးရှည်':['အကောင်ကြီး','အမြီးရှည်'],
+ 'အိုးက မပူ စလောင်းက ပူ':['အိုးက မပူ','စလောင်းက ပူ'],
+ 'အိမ်နီးချင်းကောင်း ရွှေထက်တန်':['အိမ်နီးချင်းကောင်း','ရွှေထက်တန်'],
+ 'ကြိုးစားက ဘုရားဖြစ်':['ကြိုးစားက','ဘုရားဖြစ်'],
+ 'တစ်နေ့တစ်လံ ပုဂံဘယ်ရွေ့မလဲ':['တစ်နေ့တစ်လံ','ပုဂံဘယ်ရွေ့မလဲ'],
+ 'ထမင်းရည်ပူ လျှာလွှဲ':['ထမင်းရည်ပူ','လျှာလွှဲ'],
+ 'ပွဲလန့်တုန်း ဖျာခင်း':['ပွဲလန့်တုန်း','ဖျာခင်း'],
+ 'ရေစီးရာ ရေလိုက်':['ရေစီးရာ','ရေလိုက်'],
+ 'လသာတုန်း ဗိုင်းငင်':['လသာတုန်း','ဗိုင်းငင်'],
+ 'ကျားလိုက်မှ တုတ်ခုတ်':['ကျားလိုက်မှ','တုတ်ခုတ်'],
+ 'ကျွန်းကိုင်းမှီ ကိုင်းကျွန်းမှီ':['ကျွန်းကိုင်းမှီ','ကိုင်းကျွန်းမှီ'],
+ 'အချိန်နှင့် ဒီရေသည် လူကိုမစောင့်':['အချိန်နှင့် ဒီရေသည်','လူကိုမစောင့်'],
+ 'ဆင်သေကို ဆိတ်သားရေနှင့် ဖုံး':['ဆင်သေကို','ဆိတ်သားရေနှင့် ဖုံး'],
+ 'မစားရသည့်အမဲ သဲနှင့်ပက်':['မစားရသည့်အမဲ','သဲနှင့်ပက်'],
+ 'ငါးခုံးမတစ်ကောင်ကြောင့် တစ်လှေလုံးပုပ်':['ငါးခုံးမတစ်ကောင်ကြောင့်','တစ်လှေလုံးပုပ်'],
 }
 function halves(proverb: string): [string, string] | null {
- if (burmeseHalves[proverb]) return burmeseHalves[proverb]
+ if (burmeseHalves[proverb]) {
+  const pair = burmeseHalves[proverb]
+  // Reject editorial splits that omit or alter any part of the original proverb.
+  return answerKey(pair.join(' ')) === answerKey(proverb) ? pair : null
+ }
  if (!/^[A-Za-z]/.test(proverb)) return null
  const words = proverb.split(/\s+/)
  if (words.length < 4) return null
@@ -983,19 +1283,31 @@ function getQuestionPool(language: GameLanguage) {
 }
 export function makeQuestions(items: Entry[], language: GameLanguage, seed = 1): Question[] {
  const {bank, eligibleHalves} = getQuestionPool(language)
+ const requested: Question['kind'][] = ['meaning','finish','picture','begin','proverb']
+ // Calculate the gap-question fallback once per level, not for every answer.
+ const eligibleGapIndex = items.findIndex(entry => !pictureClues[entry.proverb] && halves(entry.proverb))
+ const hasGapQuestion = items.some((entry, position) =>
+  !pictureClues[entry.proverb] && halves(entry.proverb) &&
+  (requested[(seed + position) % requested.length] === 'begin' ||
+   requested[(seed + position) % requested.length] === 'finish'))
  return items.map((item, index) => {
   const pair = halves(item.proverb)
-  const requested: Question['kind'][] = ['meaning','finish','picture','begin','proverb']
   let kind = requested[(seed + index) % requested.length]
-  if (pictureClues[item.proverb]) kind = 'picture'
+  if (pictureClues[item.proverb]) kind = 'picture' // Never remove or replace existing picture questions.
+  // Each five-question level gets a forward or reverse gap question whenever
+  // it has a safely split proverb. Preserve picture clues and entry order.
+  if (!hasGapQuestion && pair && !pictureClues[item.proverb] && index === eligibleGapIndex) {
+   kind = seed % 2 ? 'finish' : 'begin'
+  }
   if ((kind === 'finish' || kind === 'begin') && (!pair || eligibleHalves.length < 4)) kind = 'meaning'
   if (kind === 'picture' && !pictureClues[item.proverb]) kind = 'proverb'
+  if (kind === 'word' && !wordClues[item.proverb]) kind = 'proverb'
   let prompt: string
   let correctText: string
   let distractorTexts: string[]
   if (kind === 'finish' || kind === 'begin') {
    const part = kind === 'finish' ? 1 : 0
-   prompt = kind === 'finish' ? `“${pair?.[0]} …” နောက်ဆက်တွဲကို ရွေးပါ။` : `“… ${pair?.[1]}” ရှေ့အစကို ရွေးပါ။`
+   prompt = kind === 'finish' ? `${pair?.[0]}  ______` : `______  ${pair?.[1]}`
    correctText = pair?.[part] || ''
    distractorTexts = eligibleHalves.filter(e => e.proverb !== item.proverb).map(e => halves(e.proverb)?.[part] || '')
   } else if (kind === 'meaning') {
@@ -1003,7 +1315,7 @@ export function makeQuestions(items: Entry[], language: GameLanguage, seed = 1):
    correctText = item.meaning
    distractorTexts = bank.filter(e => e.proverb !== item.proverb).map(e => e.meaning)
   } else {
-   prompt = kind === 'picture' ? 'ပုံနှစ်ပုံက ဘယ်စကားပုံကို ဖော်ပြတာလဲ။' : `“${item.meaning}” ကို ဖော်ပြတဲ့ စကားပုံက ဘာလဲ။`
+   prompt = kind === 'picture' ? 'ပုံနှစ်ပုံက ဘယ်စကားပုံကို ဖော်ပြတာလဲ။' : kind === 'word' ? 'စကားလုံးနှစ်လုံးက ဘယ်စကားပုံကို ဖော်ပြတာလဲ။' : `“${item.meaning}” ကို ဖော်ပြတဲ့ စကားပုံက ဘာလဲ။`
    correctText = item.proverb
    distractorTexts = bank.filter(e => e.proverb !== item.proverb).map(e => e.proverb)
   }
@@ -1026,13 +1338,35 @@ export function makeQuestions(items: Entry[], language: GameLanguage, seed = 1):
   const answers = [...wrong]
   answers.splice(correct, 0, correctText)
   return {prompt, answers, correct, explanation: `${item.proverb} — ${item.meaning}။ ${exampleForProverb(item.proverb, item.meaning)}`, emoji: item.emoji,
-   proverb: item.proverb, kind, ...(kind === 'picture' ? {clues: pictureClues[item.proverb]} : {})}
+   proverb: item.proverb, kind, ...(kind === 'picture' ? {clues: pictureClues[item.proverb]} : {}), ...(wordClues[item.proverb] ? {wordClues: wordClues[item.proverb]} : {})}
  })
 }
 export function questionsForLevel(level: number, language: GameLanguage = 'both'): Question[] {
   const bank = bankForLanguage(language)
   if (!Number.isInteger(level) || level < 1 || level > levelCount(language)) return []
-  return makeQuestions(bank.slice((level - 1) * QUESTIONS_PER_LEVEL, level * QUESTIONS_PER_LEVEL), language, level)
+  const items = bank.slice((level - 1) * QUESTIONS_PER_LEVEL, level * QUESTIONS_PER_LEVEL)
+  const original = makeQuestions(items, language, level)
+  // Add a real sixth question where a curated word clue exists. Keep all five
+  // original questions, their order, and every picture puzzle unchanged.
+  const wordItem = items.find(item => wordClues[item.proverb])
+  if (!wordItem) return original
+  const extra = makeQuestions([wordItem], language, level + 1000)[0]
+  const correctText = wordItem.proverb
+  const bankAlternatives = bank.filter(item => item.proverb !== correctText &&
+   /^[A-Za-z]/.test(item.proverb) === /^[A-Za-z]/.test(correctText))
+  const seen = new Set([answerKey(correctText)])
+  const wrong = shuffle(bankAlternatives, level + 73).map(item => item.proverb).filter(text => {
+   const key = answerKey(text)
+   if (seen.has(key)) return false
+   seen.add(key)
+   return true
+  }).slice(0, 3)
+  if (wrong.length < 3) return original
+  const correct = level % 4
+  const answers = [...wrong]
+  answers.splice(correct, 0, correctText)
+  return [...original, {...extra, kind: 'word', prompt: 'စကားလုံးနှစ်လုံးက ဘယ်စကားပုံကို ဖော်ပြတာလဲ။',
+   answers, correct, clues: undefined, wordClues: wordClues[correctText]}]
 }
 export function reviewQuestions(proverbs: string[], language: GameLanguage): Question[] {
   const set = new Set(proverbs)

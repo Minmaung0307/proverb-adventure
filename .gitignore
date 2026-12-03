@@ -1,24 +1,39 @@
-# Logs
-logs
+# Dependencies and generated builds
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local Firebase and Vite configuration (never commit real values)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Logs and temporary files
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# Local editor settings
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+!.vscode/settings.example.json
+.idea/
+
+# Local backup exports (do not publish user progress)
+*progress-backup*.json
+*proverb-backup*.json
